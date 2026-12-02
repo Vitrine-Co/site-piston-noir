@@ -1,0 +1,14 @@
+node_modules/
+.vscode/
+.taste-skill/
+.claude/
+.hallmark/
+shots/
+hub.json
+claude.md
+CLAUDE.md
+contexte-*.md
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,8 @@
+# Piston Noir — domaine provisoire pistonnoir.fr (à remplacer, voir README § SEO)
+User-agent: *
+Allow: /
+Disallow: /partials/
+Disallow: /build.py
+Disallow: /README.md
+
+Sitemap: https://pistonnoir.fr/sitemap.xml
