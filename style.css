@@ -4,6 +4,15 @@
    Toutes les valeurs viennent de design.md (§10).
    ===================================================================== */
 
+/* Polices hébergées avec le site (licence SIL OFL, voir fonts/) */
+@font-face{font-family:"Gelasio";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/gelasio-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Gelasio";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/gelasio-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Gelasio";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/gelasio-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Gelasio";font-style:italic;font-weight:600;font-display:swap;src:url("fonts/gelasio-600-italic.woff2") format("woff2")}
+@font-face{font-family:"Gelasio";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/gelasio-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Archivo Narrow";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/archivo-narrow-500.woff2") format("woff2")}
+@font-face{font-family:"Archivo Narrow";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/archivo-narrow-700.woff2") format("woff2")}
+
 :root{
   /* Couleurs */
   --bg:#56635A;            /* linoléum d'établi (autour des pages, desktop) */
@@ -67,7 +76,7 @@
 
   /* Pneu */
   --tire-d:clamp(200px,20.5vw,272px);
-  --tire-d-m:178px;
+  --tire-d-m:150px;
   --tire-course:.62;
 
   /* Barre fixe mobile */
@@ -180,7 +189,7 @@ html:not(.js) .burger{display:none}
 .nav-link{display:grid;grid-template-columns:2.2rem 1fr auto;align-items:baseline;gap:8px;min-height:56px;padding:14px 0;border-bottom:var(--rule-thin);text-decoration:none}
 .nav-n{font:italic 600 1.3rem/1 var(--font-serif);color:var(--primary)}
 .nav-t{font:600 1.4rem/1.1 var(--font-serif)}
-.nav-p{font:600 .85rem/1 var(--font-narrow);color:var(--text-2)}
+.nav-p{font:600 .9rem/1 var(--font-narrow);color:var(--text-2)}
 .nav-link[aria-current="page"] .nav-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--primary)}
 .nav-foot{margin-top:var(--s-7);display:grid;gap:var(--s-3);font:500 .95rem/1.45 var(--font-narrow);color:var(--text-2)}
 .nav-foot .btn{justify-self:start}
@@ -200,7 +209,7 @@ main{display:block;padding-top:var(--s-4)}
 .crop,.reg,.slug,.runhead,.folio,.thumb,.coffee{display:none}
 .runhead{justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:var(--rule);padding-bottom:7px;margin-bottom:var(--s-5);font:500 var(--fs-label)/1.2 var(--font-narrow);color:var(--text-2)}
 .runhead .brand-name{font-size:1.05rem;color:var(--text);text-decoration:none;white-space:nowrap}
-.folio{position:absolute;bottom:20px;font:600 .85rem/1 var(--font-narrow);color:var(--text-2)}
+.folio{position:absolute;bottom:20px;font:600 .9rem/1 var(--font-narrow);color:var(--text-2)}
 .page--l .folio{left:var(--page-pad)}.page--r .folio{right:var(--page-pad)}
 
 /* Traces d'atelier (décor, jamais sur du texte) */
@@ -218,7 +227,7 @@ main{display:block;padding-top:var(--s-4)}
 .specs th{font:700 var(--fs-label)/1.35 var(--font-narrow);width:34%;padding-right:12px;color:var(--text-2)}
 .specs td a{font-weight:700}
 .specs tr.is-today th,.specs tr.is-today td,.hours-table tr.is-today th,.hours-table tr.is-today td{color:var(--text);font-weight:700}
-.specs tr.is-today th::after,.hours-table tr.is-today th::after{content:" · aujourd'hui";font-weight:500;color:var(--primary)}
+.specs tr.is-today th::after,.hours-table tr.is-today th::after{content:" · aujourd’hui";font-weight:500;color:var(--primary)}
 
 /* Sommaire des chapitres */
 .toc{margin-top:var(--s-6);border-top:var(--rule)}
@@ -255,6 +264,9 @@ figcaption b{font:700 var(--fs-label)/1 var(--font-narrow);color:var(--primary);
 .hero .ctas{margin-top:var(--s-1)}
 .hero .ctas .btn{flex-basis:100%}
 .hero .note-line{display:none}
+.hero-status{margin-top:0}
+@media (min-width:768px){.hero .hero-status{display:none}}
+@media (max-width:767.98px){.hero .cote{display:none}.hero .fig1 figcaption{margin-top:var(--s-3)}}
 @media (max-width:767.98px){
   .hero .toc{display:none}
   .hero .specs th{width:28%}
@@ -416,7 +428,7 @@ figcaption b{font:700 var(--fs-label)/1 var(--font-narrow);color:var(--primary);
 .avis--star{padding:var(--s-5);border:1.5px solid var(--text);border-top-width:4px;background:var(--surface)}
 .avis--star blockquote p{font-size:var(--fs-lede);font-size:clamp(1.1rem,1rem + .5vw,1.3rem);line-height:1.5}
 .avis--star .avis-head{padding-right:0}
-.avis--star .ex-tag{position:static;display:inline-block;margin-bottom:var(--s-2)}
+.avis--star .ex-tag{position:static;display:inline-block;margin-bottom:var(--s-2);opacity:1;mix-blend-mode:normal;font-size:.88rem}
 .warn{position:relative;margin:var(--s-5) 0;padding:var(--s-3) 0 var(--s-3) var(--s-4);border-left:3px double var(--text)}
 .warn p{font:600 .95rem/1.45 var(--font-narrow)}
 .score{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:700 1.05rem/1 var(--font-narrow)}
@@ -474,8 +486,6 @@ figcaption b{font:700 var(--fs-label)/1 var(--font-narrow);color:var(--primary);
 .faq details p{padding:0 0 var(--s-4);max-width:var(--measure)}
 
 /* Apparition discrète (ajoutée par le script, contenu visible sans JS) */
-.reveal-wait{opacity:0;transform:translateY(var(--reveal-shift));transition:opacity 240ms ease,transform 240ms ease}
-.reveal-wait.is-visible{opacity:1;transform:none}
 
 /* ---------- Contact : bon de prise en charge ---------- */
 .form-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:var(--rule);margin-bottom:var(--s-3)}
@@ -743,7 +753,7 @@ body.kb-open .mbar{transform:translateY(110%)}
   .nav-link{writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;width:44px;min-height:118px;padding:12px 0;
     background:var(--text);color:var(--paper);border:0;border-radius:0 6px 6px 0;text-decoration:none;
     transition:transform var(--t) ease,background-color var(--t) ease}
-  .nav-t{font:700 .86rem/1 var(--font-narrow);letter-spacing:.03em}
+  .nav-t{font:700 .92rem/1 var(--font-narrow);letter-spacing:.03em}
   .nav-link:hover{transform:translateX(3px);background:var(--primary);color:var(--on-primary)}
   .nav-link[aria-current="page"]{background:var(--primary);color:var(--on-primary)}
   .nav-link[aria-current="page"] .nav-t{text-decoration:none}
@@ -753,9 +763,9 @@ body.kb-open .mbar{transform:translateY(110%)}
   .ground{left:calc(-1 * var(--page-pad));right:calc(-1 * var(--page-pad))}
   .fig1 .folio--l{left:var(--page-pad)}.fig1 .folio--r{right:var(--page-pad)}
   .cote span{left:25%}
-  .coupe{display:block;position:absolute;right:var(--page-pad);top:34px;width:168px;margin:0;pointer-events:none}
-  .coupe svg{width:168px;height:192px}
-  .coupe figcaption{margin-top:2px;font-size:var(--fs-small);width:200px;margin-left:-16px}
+  .coupe{display:block;position:absolute;right:var(--page-pad);top:0;width:204px;margin:0;pointer-events:none}
+  .coupe svg{width:204px;height:221px}
+  .coupe figcaption{margin-top:0;font-size:var(--fs-small);width:204px}
   .stamp-devis{right:40px;top:64px;width:116px}
   .hero .specs th{width:22%}
   .hero .specs tr:nth-child(-n+2) td{padding-right:96px}
@@ -790,7 +800,7 @@ body.kb-open .mbar{transform:translateY(110%)}
   .hero .chap{margin-bottom:var(--s-2)}
   .hero .fig1{--tire-d:176px;margin-top:0}
   .hero .page--l,.hero .page--r{padding-bottom:var(--s-4)}
-  .tag{font-size:.82rem;padding:5px 3px}
+  .tag{font-size:.88rem;padding:5px 3px}
   .hero .specs{font-size:.93rem}
   .hero .specs th{width:27%}
   .hero .toc{margin-top:var(--s-4)}
@@ -809,12 +819,11 @@ body.kb-open .mbar{transform:translateY(110%)}
 /* Grand bureau : étiquettes complètes, pneu remonté contre le tableau (comme la maquette) */
 @media (min-width:1280px){
   .t-long{display:inline}.t-short{display:none}
-  .hero .fig1{margin-top:-22px}
+  .hero .fig1{margin-top:var(--s-6)}
 }
 
 /* Impression : tout le contenu, sans la barre fixe ni le menu */
 @media print{
-  .reveal-wait{opacity:1!important;transform:none!important}
   .mbar,.nav,.burger,.fiche-dlg,.skip,.crop,.reg,.slug,.thumb,.coffee{display:none!important}
   body{background:#fff;padding:0}
   .spread,.colo{box-shadow:none!important}
@@ -854,3 +863,12 @@ body.kb-open .mbar{transform:translateY(110%)}
 }
 @media (max-width:1023.98px){.svc .svc-fig{display:none}}
 @media (max-width:1023.98px){.gamme{display:none}}
+
+/* Services : les prix restent alignés à droite, sous le dessin de l'outil */
+@media (min-width:1024px){
+  .svc .svc-fig{width:66px;margin-bottom:0}
+  .svc .rows{clear:both}
+}
+/* Chapitre 3 : le chiffre descend sous la ligne, on l'écarte du titre */
+#rdv .chap{margin-bottom:var(--s-5)}
+.form-demo{margin:var(--s-4) 0 var(--s-3)}

@@ -18,33 +18,19 @@ Les pages livrées contiennent déjà le résultat : le site fonctionne sans lan
 ## Avant une vraie mise en ligne
 - Formulaire : remplacer `XXXXXXX` dans `contact.html` (`action="https://formspree.io/f/XXXXXXX"`) par l'identifiant Formspree.
   Tant que `XXXXXXX` est présent, le formulaire affiche « Mode démonstration : aucune donnée n'a été envoyée ».
-- Mentions légales : compléter tous les `[À CONFIRMER]` (surlignés en rouge pointillé sur la page) et ne garder qu'un hébergeur.
-- Polices : le site charge pour l'instant Gelasio et Archivo Narrow depuis Google Fonts (Google reçoit l'adresse IP des visiteurs ; c'est écrit au § A.8 des mentions légales). **Avant une vraie mise en ligne, les auto-héberger** (procédure ci-dessous).
+- Mentions légales : elles décrivent le site de démonstration. Pour un vrai garage, ajouter le dirigeant, le SIRET, la TVA, le médiateur et le traitement des données du formulaire.
+- Téléphone et e-mail : `05 36 49 81 58` (tranche réservée à la fiction) et `contact@pistonnoir.example` sont à remplacer.
+- Polices : Gelasio et Archivo Narrow sont hébergées dans `fonts/` (licence SIL OFL), aucun appel à Google.
 - Remplacer les avis d'exemple par de vrais avis et les tarifs par les prix réels.
-- 404 : `build.py` écrit `404.html` avec des chemins absolus depuis la racine (`/style.css`, `/script.js`, `/index.html`…), pour qu'elle s'affiche correctement à n'importe quelle adresse (`/services/ancien-lien`). Sur un **site de projet GitHub Pages** (`https://compte.github.io/depot/`), mettre `BASE_404 = "/depot/"` en haut de `build.py`, puis relancer `python3 build.py`. En local (`python3 -m http.server` lancé dans `site/`), la 404 fonctionne telle quelle.
-
-## Auto-héberger les polices (à faire avant une vraie mise en ligne)
-1. Télécharger les fichiers `woff2` (licence SIL OFL) : sur https://gwfh.mranftl.com/fonts (google-webfonts-helper), choisir **Gelasio** (400, 600, 700, 400 italique, 600 italique) et **Archivo Narrow** (500, 700), jeu de caractères `latin` (+ `latin-ext` si besoin), format `woff2` seulement.
-2. Les copier dans `site/fonts/` (ex. `gelasio-v12-latin-regular.woff2`…).
-3. Ajouter en haut de `style.css` un bloc `@font-face` par fichier, par exemple :
-   ```css
-   @font-face{font-family:"Gelasio";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/gelasio-v12-latin-regular.woff2") format("woff2")}
-   @font-face{font-family:"Gelasio";font-style:italic;font-weight:600;font-display:swap;src:url("fonts/gelasio-v12-latin-600italic.woff2") format("woff2")}
-   @font-face{font-family:"Archivo Narrow";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/archivo-narrow-v30-latin-700.woff2") format("woff2")}
-   ```
-   (garder exactement les noms `"Gelasio"` et `"Archivo Narrow"` : les variables `--font-serif` et `--font-narrow` les utilisent déjà).
-4. Dans le `<head>` des 6 pages, supprimer les 3 lignes Google (`preconnect` vers `fonts.googleapis.com`, `preconnect` vers `fonts.gstatic.com` et la feuille `fonts.googleapis.com/css2…`). Elles sont hors du bloc `<!-- SEO -->` et hors des marqueurs `build.py`. Optionnel : `<link rel="preload" href="fonts/gelasio-v12-latin-700.woff2" as="font" type="font/woff2" crossorigin>` pour la police du titre.
-5. Pour `404.html`, écrire les URL de police depuis la racine (`/fonts/…`) ou les laisser dans `style.css` (les chemins de `url()` sont relatifs à la feuille, donc corrects partout).
-6. Mentions légales, § A.8 : remplacer le paragraphe « Polices » par « Les polices sont hébergées sur ce site : aucune donnée n’est envoyée à Google à l’affichage. », et au § A.6 retirer « fournies par le service Google Fonts ».
-7. Vérifier dans l'onglet Réseau du navigateur qu'aucune requête ne part vers `fonts.googleapis.com` ni `fonts.gstatic.com`. Poids attendu : environ 150 à 200 Ko pour les 7 fichiers.
+- 404 : `build.py` écrit `404.html` avec des chemins absolus. `BASE_404` vaut `/site-piston-noir/` (GitHub Pages) ; mettre `/` avec un nom de domaine propre, remplacer aussi ce préfixe dans `404.html`, puis relancer `python3 build.py`.
+- Aperçu local fidèle : lancer `python3 -m http.server` dans le dossier **parent**, puis ouvrir `/site-piston-noir/`.
 
 ## SEO
-**Domaine provisoire : `https://pistonnoir.fr/`.** Le domaine définitif n'est pas connu : remplacer `https://pistonnoir.fr/` **partout** avant la mise en ligne :
+**Adresse actuelle : `https://vitrine-co.github.io/site-piston-noir/`.** Si le site change d'adresse, la remplacer partout :
 - `<head>` de chaque page (bloc `<!-- SEO -->` : `canonical`, `og:url`, `og:image`, `twitter:image`) ;
 - JSON-LD `AutoRepair` de `index.html` et `contact.html` (`@id`, `url`, `image`, `logo`, `mainEntityOfPage`) ;
 - `sitemap.xml` et `robots.txt` (ligne `Sitemap:`).
-Commande de contrôle : `grep -rn "pistonnoir.fr/" --include="*.html" --include="*.xml" --include="*.txt" .`
-(l'adresse e-mail `contact@pistonnoir.fr` est à changer aussi si le domaine change).
+Commande de contrôle : `grep -rn "vitrine-co.github.io" --include="*.html" --include="*.xml" --include="*.txt" .`
 
 - `og-image.jpg` (1200×630) : capture du haut de l'accueil ; à refaire si l'accueil change.
 - `mentions-legales.html` et `404.html` sont en `noindex, follow` et absents du sitemap.

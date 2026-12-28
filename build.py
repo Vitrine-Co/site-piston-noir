@@ -23,7 +23,7 @@ import typo
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PARTIALS = ROOT / "partials"
-BASE_404 = "/"
+BASE_404 = "/site-piston-noir/"
 MARK = re.compile(r"<!-- @(?P<name>[\w-]+)(?P<args>[^>]*?)-->.*?<!-- /@(?P=name) -->", re.S)
 
 

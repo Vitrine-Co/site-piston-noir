@@ -1,7 +1,7 @@
 /* =====================================================================
    Piston Noir · script unique (JavaScript vanilla, sans dépendance)
    Modules : menu, horaires (heure de Paris), pneu qui roule, panneau
-   d'outils, formulaire de RDV, carte à la demande, apparitions.
+   d'outils, formulaire de RDV, carte à la demande.
    ===================================================================== */
 (() => {
   'use strict';
@@ -190,7 +190,7 @@
         <p class="f-text">${s.text}</p>
         <ul class="rows">${s.rows.map(r => `<li><span>${r[0]}</span><i aria-hidden="true"></i><b>${r[1]}</b></li>`).join('')}</ul>
         <p class="rows-note">Tarifs TTC, main-d’œuvre comprise, donnés à titre indicatif. Prix ferme sur devis.</p>
-        <div class="ctas"><a class="btn btn--primary" href="contact.html?prestation=${k}#rdv"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg>Prendre rendez-vous</a><a class="btn btn--ghost" href="tel:+33563000000"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tel"/></svg>Appeler le 05 63 00 00 00</a></div>
+        <div class="ctas"><a class="btn btn--primary" href="contact.html?prestation=${k}#rdv"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg>Prendre rendez-vous</a><a class="btn btn--ghost" href="tel:+33536498158"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tel"/></svg>Appeler le 05 36 49 81 58</a></div>
         <a class="link more" href="services.html#${k}">Le détail : ${s.title.toLowerCase()}</a>
         ${stampSVG(s.stamp)}`;
       fiche.classList.remove('is-in'); void fiche.offsetWidth; fiche.classList.add('is-in');
@@ -388,7 +388,7 @@
         if (!res.ok) throw new Error(res.status);
         done();
       } catch {
-        $('span', alertBox).textContent = "L’envoi n’a pas fonctionné. Réessayez dans un instant, ou appelez-nous au 05 63 00 00 00.";
+        $('span', alertBox).textContent = "L’envoi n’a pas fonctionné. Réessayez dans un instant, ou appelez-nous au 05 36 49 81 58.";
         alertBox.hidden = false; alertBox.focus?.();
       } finally {
         submit.disabled = false; submit.removeAttribute('aria-disabled'); submit.innerHTML = label;
@@ -435,17 +435,4 @@
     if (location.hash && art.id === location.hash.slice(1)) set(true);
     window.addEventListener('hashchange', () => { if (art.id === location.hash.slice(1)) set(true); });
   });
-
-  /* ---------- 8. Apparitions discrètes (tableaux de prix, avis) ---------- */
-  const reveals = $$('[data-reveal]');
-  if (reveals.length && 'IntersectionObserver' in window && !reduce.matches) {
-    const io = new IntersectionObserver(entries => entries.forEach(en => {
-      if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
-    }), { threshold: .15 });
-    reveals.forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.top < innerHeight) return; // déjà à l'écran : pas d'effet
-      el.classList.add('reveal-wait'); io.observe(el);
-    });
-  }
 })();
