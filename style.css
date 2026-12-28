@@ -904,5 +904,5 @@ body.kb-open .mbar{transform:translateY(110%)}
 .recap dt{padding-right:var(--s-5);font:700 var(--fs-label)/1.6 var(--font-narrow);color:var(--text-2)}
 @media (max-width:767.98px){.band-in{display:grid;row-gap:var(--s-7)}}
 /* Tablette : outils plus grands, titres à la mesure de la demi-page */
-@media (min-width:768px) and (max-width:1023.98px){.spread--board .tool{--h:176px}.page h1{font-size:2.2rem}.hero .page h1{font-size:1.8rem}}
+@media (min-width:768px) and (max-width:1023.98px){.spread--board .tool{--h:154px}.runhead .brand-name{display:none}.runhead .brand-name+span{margin-left:auto}.colo-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,.95fr);gap:var(--s-6)}.page h1{font-size:2.2rem}.hero .page h1{font-size:1.8rem}}
 .rows-note,.fig-leader,.small{font-size:.96rem}
