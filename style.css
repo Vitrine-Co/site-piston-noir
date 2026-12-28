@@ -659,7 +659,7 @@ body.kb-open .mbar{transform:translateY(110%)}
   .crop.br{right:-34px;bottom:-34px}.crop.br::before{top:12px;right:0}.crop.br::after{left:12px;bottom:0}
   .reg{position:absolute;left:50%;width:22px;height:22px;margin-left:-11px;color:var(--surface-2);opacity:.85}
   .reg.t{top:-30px}.reg.b{bottom:-30px}
-  .slug{position:absolute;left:0;bottom:-26px;font:500 11px/1 var(--font-narrow);color:var(--surface-2);opacity:.85;letter-spacing:.04em}
+  .slug{position:absolute;left:0;bottom:-26px;font:500 13px/1 var(--font-narrow);color:var(--surface);letter-spacing:.03em}
   .thumb,.coffee{display:block}
 
   /* Accueil */
@@ -763,9 +763,9 @@ body.kb-open .mbar{transform:translateY(110%)}
   .ground{left:calc(-1 * var(--page-pad));right:calc(-1 * var(--page-pad))}
   .fig1 .folio--l{left:var(--page-pad)}.fig1 .folio--r{right:var(--page-pad)}
   .cote span{left:25%}
-  .coupe{display:block;position:absolute;right:var(--page-pad);top:0;width:204px;margin:0;pointer-events:none}
-  .coupe svg{width:204px;height:221px}
-  .coupe figcaption{margin-top:0;font-size:var(--fs-small);width:204px}
+  .coupe{display:block;position:absolute;right:var(--page-pad);top:0;width:calc(var(--tire-d) * .75);margin:0;pointer-events:none}
+  .coupe svg{width:100%;height:auto}
+  .coupe figcaption{margin-top:0;font-size:var(--fs-small);white-space:nowrap}
   .stamp-devis{right:40px;top:64px;width:116px}
   .hero .specs th{width:22%}
   .hero .specs tr:nth-child(-n+2) td{padding-right:96px}
@@ -800,7 +800,7 @@ body.kb-open .mbar{transform:translateY(110%)}
   .hero .chap{margin-bottom:var(--s-2)}
   .hero .fig1{--tire-d:176px;margin-top:0}
   .hero .page--l,.hero .page--r{padding-bottom:var(--s-4)}
-  .tag{font-size:.88rem;padding:5px 3px}
+  .tag{font-size:.82rem;padding:5px 3px}
   .hero .specs{font-size:.93rem}
   .hero .specs th{width:27%}
   .hero .toc{margin-top:var(--s-4)}
@@ -814,7 +814,7 @@ body.kb-open .mbar{transform:translateY(110%)}
 }
 @media (min-width:1024px) and (max-width:1279.98px){
   .stamp-devis{width:100px;right:28px;top:60px}
-  .hero .specs tr:nth-child(-n+2) td{padding-right:84px}
+  .hero .specs tr:nth-child(-n+2) td{padding-right:72px}
 }
 /* Grand bureau : étiquettes complètes, pneu remonté contre le tableau (comme la maquette) */
 @media (min-width:1280px){
@@ -861,7 +861,8 @@ body.kb-open .mbar{transform:translateY(110%)}
   .svc-toggle:focus-visible{outline:3px solid var(--text);outline-offset:2px}
   .js .svc:not(.is-open) .svc-body,.js .svc:not(.is-open) .svc-fig{display:none}
 }
-@media (max-width:1023.98px){.svc .svc-fig{display:none}}
+/* Téléphone et tablette : l'outil reste visible à côté du titre, même fiche repliée */
+@media (max-width:1023.98px){.svc .svc-fig,.js .svc:not(.is-open) .svc-fig{display:block;width:31px;margin:0 6px 0 var(--s-4)}.svc .svc-toggle{clear:both}}
 @media (max-width:1023.98px){.gamme{display:none}}
 
 /* Services : les prix restent alignés à droite, sous le dessin de l'outil */
@@ -872,3 +873,26 @@ body.kb-open .mbar{transform:translateY(110%)}
 /* Chapitre 3 : le chiffre descend sous la ligne, on l'écarte du titre */
 #rdv .chap{margin-bottom:var(--s-5)}
 .form-demo{margin:var(--s-4) 0 var(--s-3)}
+
+/* Onglet Appeler : seulement sur la tranche (bureau) */
+.nav-call{display:none}
+@media (min-width:1024px) and (min-height:740px){
+  .nav-call{display:block}
+  .nav-call .nav-link{min-height:92px;background:var(--surface);color:var(--text);border:2px solid var(--text);border-left:0}
+}
+/* Accueil sur téléphone : les repères du pneu remplissent la place à droite */
+@media (min-width:350px) and (max-width:767.98px){
+  .fig-leader{display:block}
+  .fl-1{top:30%;margin-left:38px}.fl-1::before{width:44px}
+  .fl-2{top:62%;margin-left:30px;white-space:normal;width:118px}.fl-2::before{width:36px}
+}
+@media (max-width:767.98px){
+  .rdv-tel,.rdv-note{display:none}
+  .torn .stamp{position:absolute;top:30px;right:20px;width:104px}
+}
+/* Sommaire des prestations : une colonne sur tablette */
+@media (min-width:768px) and (max-width:1023.98px){.toc--svc{grid-template-columns:1fr}}
+.atelier{margin-top:var(--s-6)}
+.atelier svg{width:100%;height:auto}
+.legal-aside .cartouche{position:static;margin-top:var(--s-7)}
+.band-in>div:first-child .ctas{margin-top:var(--s-4)}
