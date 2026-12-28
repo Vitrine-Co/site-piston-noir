@@ -891,8 +891,18 @@ body.kb-open .mbar{transform:translateY(110%)}
   .torn .stamp{position:absolute;top:30px;right:20px;width:104px}
 }
 /* Sommaire des prestations : une colonne sur tablette */
-@media (min-width:768px) and (max-width:1023.98px){.toc--svc{grid-template-columns:1fr}}
+@media (min-width:768px) and (max-width:1279.98px){.toc--svc{grid-template-columns:1fr}}
 .atelier{margin-top:var(--s-6)}
 .atelier svg{width:100%;height:auto}
 .legal-aside .cartouche{position:static;margin-top:var(--s-7)}
 .band-in>div:first-child .ctas{margin-top:var(--s-4)}
+/* Formulaire : une colonne tant que la page de gauche est étroite */
+.frow>*{min-width:0}
+@media (max-width:1179.98px){.frow{grid-template-columns:minmax(0,1fr)}}
+.recap{display:grid;grid-template-columns:auto minmax(0,1fr);margin:var(--s-5) 0;border-top:var(--rule-thin)}
+.recap dt,.recap dd{padding:9px 0;border-bottom:var(--rule-thin);overflow-wrap:anywhere}
+.recap dt{padding-right:var(--s-5);font:700 var(--fs-label)/1.6 var(--font-narrow);color:var(--text-2)}
+@media (max-width:767.98px){.band-in{display:grid;row-gap:var(--s-7)}}
+/* Tablette : outils plus grands, titres à la mesure de la demi-page */
+@media (min-width:768px) and (max-width:1023.98px){.spread--board .tool{--h:176px}.page h1{font-size:2.2rem}.hero .page h1{font-size:1.8rem}}
+.rows-note,.fig-leader,.small{font-size:.96rem}

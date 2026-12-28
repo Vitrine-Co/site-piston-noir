@@ -181,7 +181,7 @@
     const live = $('[data-fiche-live]');
     const home = fiche.parentNode;
     const closeBtn = $('[data-fiche-close]', fiche);
-    let current = null, opener = null;
+    let current = null, opener = null, auto = false;
 
     const render = k => {
       const s = SERVICES[k];
@@ -243,6 +243,9 @@
     tools.forEach(t => t.addEventListener('click', () => {
       if (t.getAttribute('aria-disabled') === 'true') return;
       opener = t;
+      // L'outil montré d'office : le premier clic dessus rejoue sa fiche au lieu de la refermer
+      if (auto && t.dataset.k === current) { auto = false; render(current); return; }
+      auto = false;
       select(t.getAttribute('aria-pressed') === 'true' ? null : t.dataset.k);
     }));
     closeBtn?.addEventListener('click', () => rehang());
@@ -271,7 +274,7 @@
 
     // Sur grand écran, un outil est décroché d'office pour montrer la silhouette
     const def = board.dataset.default;
-    if (def && !mobile.matches) select(def, { focusSheet: false });
+    if (def && !mobile.matches) { select(def, { focusSheet: false }); auto = true; }
   }
 
   /* ---------- 5. Formulaire de rendez-vous (Formspree) ---------- */
@@ -356,7 +359,17 @@
     const confirm = $('[data-confirm]');
     const demo = form.action.includes('XXXXXXX');
 
+    // Bon récapitulatif, rempli dans la page seulement (textContent : rien n'est interprété)
+    const fillRecap = () => {
+      const f = form.elements, d = f.date.value.split('-').reverse().join('/');
+      const lignes = [['Nom', f.nom.value], ['Véhicule', f.vehicule.value], ['Prestation', f.prestation.selectedOptions[0]?.textContent], ['Date souhaitée', d || 'À convenir']];
+      $('[data-recap]', confirm).replaceChildren(...lignes.filter(l => l[1]).flatMap(([a, b]) => {
+        const dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = a; dd.textContent = b; return [dt, dd];
+      }));
+    };
     const done = () => {
+      fillRecap();
       form.hidden = true;
       confirm.hidden = false;
       $('[data-confirm-real]', confirm).hidden = demo;
